@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import "../styles/glass.css";
+
+:root {
+  --tech-blue: #0356ff;
+  --tech-blue-glow: rgba(3, 86, 255, 0.4);
+  --carbon-steel: #121212;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+body {
+  @apply bg-carbon-steel text-on-surface antialiased;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(3, 86, 255, 0.35);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #121414;
+}
+::-webkit-scrollbar-thumb {
+  background: #333535;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0356ff;
+}
+
+/* Gradiente metálico para títulos */
+.gradient-text-silver {
+  background: linear-gradient(135deg, #e5e2e1 0%, #c8c6c5 40%, #8e9192 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-blue-silver {
+  background: linear-gradient(120deg, #b6c4ff 0%, #0356ff 45%, #c8c6c5 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-shift 8s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Grid técnico blueprint */
+.technical-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Aurora background — camadas radiais animadas */
+.aurora-layer {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 20% 30%, rgba(3, 86, 255, 0.12), transparent 60%),
+    radial-gradient(800px circle at 75% 65%, rgba(3, 86, 255, 0.08), transparent 60%),
+    radial-gradient(500px circle at 55% 15%, rgba(182, 196, 255, 0.05), transparent 55%);
+  animation: aurora-shift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes aurora-shift {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  33% { transform: translate(5%, -5%) scale(1.05); }
+  66% { transform: translate(-3%, 3%) scale(0.98); }
+}
+
+/* Linha decorativa azul animada da section-header */
+.blue-line {
+  height: 1px;
+  background: linear-gradient(90deg, #0356ff, transparent);
+}
+
+/* Underline animado de links de navegação */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: #0356ff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* Zoom de imagem em cards */
+.img-zoom {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.group:hover .img-zoom {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

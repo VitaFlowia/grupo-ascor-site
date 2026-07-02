@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" width="900" height="700">
+<rect width="900" height="700" fill="#121212"/>
+<defs><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g font-family="Montserrat, Segoe UI, Arial" font-weight="700" font-size="22" text-anchor="middle">
+<path d="M390 70 L510 95 L555 165 L520 235 L430 215 L365 150 Z" fill="#002C6E" stroke="#0356FF" stroke-width="3"/><text x="455" y="160" fill="#F5F8FC">MA</text>
+<path d="M555 150 L650 145 L700 215 L660 285 L535 250 Z" fill="#003B91" stroke="#0356FF" stroke-width="3"/><text x="620" y="225" fill="#F5F8FC">PI</text>
+<path d="M680 160 L760 190 L790 255 L730 305 L660 280 L700 215 Z" fill="#004BAD" stroke="#0356FF" stroke-width="3"/><text x="730" y="248" fill="#F5F8FC">CE</text>
+<path d="M760 280 L835 300 L815 355 L735 340 Z" fill="#0066C9" stroke="#0356FF" stroke-width="3"/><text x="785" y="328" fill="#F5F8FC">RN</text>
+<path d="M720 345 L815 365 L790 420 L710 395 Z" fill="#005AB8" stroke="#0356FF" stroke-width="3"/><text x="760" y="395" fill="#F5F8FC">PB</text>
+<path d="M690 398 L792 430 L755 492 L660 455 Z" fill="#0066D8" stroke="#0356FF" stroke-width="3"/><text x="725" y="455" fill="#F5F8FC">PE</text>
+<path d="M650 462 L755 505 L715 560 L625 520 Z" fill="#007CD8" stroke="#0356FF" stroke-width="3"/><text x="690" y="525" fill="#F5F8FC">AL</text>
+<path d="M608 522 L715 575 L680 635 L580 575 Z" fill="#0090DF" stroke="#0356FF" stroke-width="3"/><text x="648" y="585" fill="#F5F8FC">SE</text>
+<path d="M430 225 L540 255 L665 465 L585 610 L420 575 L338 410 Z" fill="#00356F" stroke="#0356FF" stroke-width="3"/><text x="500" y="430" fill="#F5F8FC">BA</text>
+</g>
+<g filter="url(#glow)" fill="#C4CCD4" stroke="#0356FF" stroke-width="3">
+<circle cx="730" cy="248" r="7"/><circle cx="725" cy="455" r="7"/><circle cx="500" cy="430" r="7"/><circle cx="785" cy="328" r="7"/><circle cx="690" cy="525" r="7"/><circle cx="760" cy="395" r="7"/><circle cx="620" cy="225" r="7"/><circle cx="455" cy="160" r="7"/><circle cx="648" cy="585" r="7"/>
+</g>
+<path d="M455 160 C560 190 615 250 725 455 C690 525 670 555 648 585" fill="none" stroke="#0356FF" stroke-width="4" opacity=".65"/>
+<text x="70" y="80" fill="#F5F8FC" font-family="Montserrat, Segoe UI, Arial" font-size="30" font-weight="800">Presença no Nordeste</text>
+<text x="70" y="118" fill="#C4CCD4" font-family="Montserrat, Segoe UI, Arial" font-size="18">Grupo ASCOR</text>
+</svg>

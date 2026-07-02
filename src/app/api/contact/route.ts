@@ -1,0 +1,68 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+
+const contactSchema = z.object({
+  solution: z.string().min(1, "Informe a solução desejada"),
+  segment: z.string().min(1, "Informe o segmento"),
+  description: z.string().min(10, "Descreva sua necessidade"),
+  name: z.string().min(2, "Informe seu nome"),
+  company: z.string().optional().default(""),
+  whatsapp: z.string().min(8, "Informe um WhatsApp válido"),
+  city: z.string().optional().default(""),
+});
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Corpo da requisição inválido" }, { status: 400 });
+  }
+
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message ?? "Dados inválidos" },
+      { status: 400 }
+    );
+  }
+
+  const data = parsed.data;
+
+  // Mensagem pré-formatada para o WhatsApp comercial
+  const message =
+    `Olá, sou ${data.name}${data.company ? ` da empresa ${data.company}` : ""}.\n` +
+    `Preciso de: ${data.solution}\n` +
+    `Segmento: ${data.segment}\n` +
+    `Sobre meu produto: ${data.description}` +
+    (data.city ? `\nCidade: ${data.city}` : "") +
+    (data.whatsapp ? `\nMeu WhatsApp: ${data.whatsapp}` : "");
+
+  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "5500000000000";
+  const whatsappURL = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+
+  // Envio de e-mail via Resend (opcional — ativa quando RESEND_API_KEY existir)
+  const resendKey = process.env.RESEND_API_KEY;
+  const contactEmail = process.env.CONTACT_EMAIL;
+  if (resendKey && contactEmail) {
+    try {
+      await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: "Site Grupo ASCOR <leads@grupoascor.com.br>",
+          to: [contactEmail],
+          subject: `[LEAD] ${data.solution} — ${data.name}${data.company ? ` (${data.company})` : ""}`,
+          text: message,
+        }),
+      });
+    } catch {
+      // E-mail é secundário: o lead segue para o WhatsApp mesmo se falhar.
+    }
+  }
+
+  return NextResponse.json({ success: true, whatsappURL });
+}
