@@ -1,6 +1,14 @@
 # PROGRESS.md — Site Grupo ASCOR
 
-> Log do MAESTRO (orquestrador). Última atualização: 2026-07-02 (madrugada).
+> Log do MAESTRO (orquestrador). Última atualização: 2026-07-02 (manhã).
+
+## Rodada 2 (madrugada/manhã) — ajustes solicitados pelo cliente
+- ✅ Indicador do Next.js removido (`devIndicators: false` — **reinicie seu `npm run dev` para aplicar**) + ícone ASCOR como favicon (src/app/icon.png)
+- ✅ Fundadores corrigidos: Luizinho Pires (pai, foto fundador_1) e Júnior Pires (filho, foto fundador_2), bios pai-e-filho
+- ✅ Novo mapa real do Nordeste integrado (SVG do cliente → src/lib/nordeste-map-data.ts): estados sempre visíveis, hover pinta o estado de AZUL, rota azul "viva" com pulsos de luz percorrendo MA→BA em loop + pontos das capitais com glow
+- ✅ Supabase preparado SÓ PARA LEADS (não vídeos): API grava em `public.leads` quando SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY existirem no .env.local; SQL da tabela em `supabase/leads.sql`
+- ✅ GA4 + Meta Pixel prontos (componente Analytics) — ativam sozinhos quando os IDs entrarem no .env.local
+- ✅ Componente VideoShowcase (vídeo com fallback de imagem + autoplay só quando visível) já integrado na página de Rótulos com rotulos_processo.mp4; os próximos vídeos é só dropar em public/assets/videos/ e referenciar no campo `video` de cada produto em src/lib/products.ts
 
 ## Status geral: ✅ SITE COMPLETO E FUNCIONAL (build de produção passando)
 

@@ -41,6 +41,35 @@ export async function POST(request: Request) {
   const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "5500000000000";
   const whatsappURL = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
+  // Persistência do lead no Supabase (ativa quando SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY existirem)
+  // Tabela esperada: ver supabase/leads.sql na raiz do projeto
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (supabaseUrl && supabaseKey) {
+    try {
+      await fetch(`${supabaseUrl}/rest/v1/leads`, {
+        method: "POST",
+        headers: {
+          apikey: supabaseKey,
+          Authorization: `Bearer ${supabaseKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify({
+          name: data.name,
+          company: data.company,
+          whatsapp: data.whatsapp,
+          city: data.city,
+          solution: data.solution,
+          segment: data.segment,
+          description: data.description,
+        }),
+      });
+    } catch {
+      // Persistência é secundária: o lead segue para o WhatsApp mesmo se falhar.
+    }
+  }
+
   // Envio de e-mail via Resend (opcional — ativa quando RESEND_API_KEY existir)
   const resendKey = process.env.RESEND_API_KEY;
   const contactEmail = process.env.CONTACT_EMAIL;

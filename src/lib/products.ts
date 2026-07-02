@@ -17,6 +17,8 @@ export type Product = {
   heroSubtitle: string;
   heroImage: string;
   intro: string;
+  /** Vídeo de processo/produto (opcional) — com poster de fallback. */
+  video?: { src: string; poster: string; title: string; description: string };
   materials?: { title: string; items: ProductMaterial[] };
   features: { title: string; items: ProductFeature[] };
   applications: string[];
@@ -35,6 +37,13 @@ export const products: Product[] = [
     heroImage: "/assets/rotulos/hero_rotulos.jpg",
     intro:
       "O rótulo é o primeiro vendedor do seu produto. Representamos indústrias gráficas de ponta em rótulos autoadesivos, térmicos e lacres de segurança — com orientação técnica para escolher material, adesivo e acabamento ideais para cada aplicação.",
+    video: {
+      src: "/assets/videos/rotulos_processo.mp4",
+      poster: "/assets/rotulos/bobina_rotulos_fabrica.jpg",
+      title: "O processo por trás de cada bobina",
+      description:
+        "Da impressão flexográfica em alta definição ao rebobinamento final: veja como nascem os rótulos que representamos.",
+    },
     materials: {
       title: "Materiais disponíveis",
       items: [

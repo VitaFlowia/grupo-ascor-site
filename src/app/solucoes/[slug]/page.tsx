@@ -9,6 +9,7 @@ import { MaterialTabs } from "@/components/products/material-tabs";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Accordion } from "@/components/ui/accordion";
+import { VideoShowcase } from "@/components/ui/video-showcase";
 import { Reveal } from "@/components/animations/reveal";
 import { CtaFinal } from "@/components/sections/cta-final";
 import { site } from "@/lib/site";
@@ -92,6 +93,28 @@ export default async function ProductPage({ params }: Params) {
           <div className="mx-auto max-w-container px-6">
             <SectionHeader tag="MATERIAIS" title={product.materials.title} />
             <MaterialTabs items={product.materials.items} />
+          </div>
+        </section>
+      )}
+
+      {/* Vídeo de processo (quando disponível) */}
+      {product.video && (
+        <section className="py-section-sm md:py-section-lg">
+          <div className="mx-auto grid max-w-container items-center gap-12 px-6 lg:grid-cols-[1fr_1.5fr]">
+            <SectionHeader
+              tag="POR DENTRO DO PROCESSO"
+              title={product.video.title}
+              subtitle={product.video.description}
+              className="mb-0"
+            />
+            <Reveal variant="scale">
+              <VideoShowcase
+                src={product.video.src}
+                poster={product.video.poster}
+                alt={product.video.title}
+                className="aspect-video"
+              />
+            </Reveal>
           </div>
         </section>
       )}

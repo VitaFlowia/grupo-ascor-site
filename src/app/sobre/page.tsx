@@ -128,15 +128,15 @@ export default function SobrePage() {
           <Reveal stagger={0.15} className="mx-auto grid max-w-3xl gap-bento-gap sm:grid-cols-2">
             {[
               {
-                name: "Luiz Pires",
+                name: "Luizinho Pires",
                 role: "Sócio-fundador",
-                bio: "Décadas de vivência comercial e industrial no setor de embalagens, com relacionamento construído em todo o Nordeste.",
+                bio: "Décadas de vivência comercial e industrial no setor de embalagens, com relacionamento construído em todo o Nordeste. Ao lado do filho, transformou essa bagagem na ponte que conecta grandes fabricantes às indústrias da região.",
                 image: "/assets/sobre/fundador_1.jpg",
               },
               {
                 name: "Júnior Pires",
                 role: "Sócio-fundador",
-                bio: "Especialista em gestão de produção e processos, com carreira formada em operações industriais de grande porte.",
+                bio: "Filho de Luizinho, é especialista em gestão de produção e processos, com carreira formada em operações industriais de grande porte. Lidera a frente de consultoria que acelera o crescimento das MPMEs.",
                 image: "/assets/sobre/fundador_2.jpg",
               },
             ].map((founder) => (

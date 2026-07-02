@@ -3,45 +3,25 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SectionHeader } from "@/components/ui/section-header";
+import { nordesteStatesPaths } from "@/lib/nordeste-map-data";
 
-type StateInfo = {
-  uf: string;
-  name: string;
-  path: string;
-  label: [number, number];
-};
+// Rota narrativa que conecta as capitais, de MA a BA (coordenadas do viewBox do mapa real)
+const routeD =
+  "M1450 2100 C 1900 2450, 2050 2500, 2400 2500 S 3600 2100, 4150 1800 S 5100 1900, 5300 2100 S 5400 2600, 5300 2800 S 5000 3150, 4800 3250 S 5300 3700, 5350 3950 S 5100 4250, 4950 4350 S 3700 5100, 3000 5500";
 
-const states: StateInfo[] = [
-  { uf: "MA", name: "Maranhão", path: "M390 70 L510 95 L555 165 L520 235 L430 215 L365 150 Z", label: [455, 160] },
-  { uf: "PI", name: "Piauí", path: "M555 150 L650 145 L700 215 L660 285 L535 250 Z", label: [620, 225] },
-  { uf: "CE", name: "Ceará", path: "M680 160 L760 190 L790 255 L730 305 L660 280 L700 215 Z", label: [730, 248] },
-  { uf: "RN", name: "Rio Grande do Norte", path: "M760 280 L835 300 L815 355 L735 340 Z", label: [785, 328] },
-  { uf: "PB", name: "Paraíba", path: "M720 345 L815 365 L790 420 L710 395 Z", label: [760, 395] },
-  { uf: "PE", name: "Pernambuco", path: "M690 398 L792 430 L755 492 L660 455 Z", label: [725, 455] },
-  { uf: "AL", name: "Alagoas", path: "M650 462 L755 505 L715 560 L625 520 Z", label: [690, 525] },
-  { uf: "SE", name: "Sergipe", path: "M608 522 L715 575 L680 635 L580 575 Z", label: [648, 585] },
-  { uf: "BA", name: "Bahia", path: "M430 225 L540 255 L665 465 L585 610 L420 575 L338 410 Z", label: [500, 430] },
-];
-
-/** Mapa do Nordeste: estados revelam, pontos acendem em sequência e a rota azul se desenha com o scroll. */
+/**
+ * Mapa real do Nordeste (SVG vetorial fornecido pelo cliente).
+ * — Estados sempre visíveis (fill #1E2020 / stroke #434545, cores do asset)
+ * — Hover: o estado acende em azul tech
+ * — Rota azul "viva": desenha com o scroll e depois pulsa continuamente
+ * — Pontos das capitais acendem em sequência
+ */
 export function NordesteMap() {
   const ref = useRef<HTMLElement>(null);
   const [hovered, setHovered] = useState<string | null>(null);
 
   useGSAP(
     () => {
-      gsap.fromTo(
-        ".ne-state",
-        { opacity: 0, scale: 0.96, transformOrigin: "center" },
-        {
-          opacity: 1,
-          scale: 1,
-          duration: 0.5,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: { trigger: ref.current, start: "top 65%", once: true },
-        }
-      );
       gsap.fromTo(
         ".ne-dot",
         { opacity: 0, scale: 0, transformOrigin: "center" },
@@ -51,9 +31,11 @@ export function NordesteMap() {
           duration: 0.4,
           stagger: 0.12,
           ease: "back.out(2)",
-          scrollTrigger: { trigger: ref.current, start: "top 55%", once: true },
+          scrollTrigger: { trigger: ref.current, start: "top 60%", once: true },
         }
       );
+
+      // A rota base se desenha com o scroll…
       const route = ref.current?.querySelector<SVGPathElement>(".ne-route");
       if (route) {
         const len = route.getTotalLength();
@@ -65,12 +47,23 @@ export function NordesteMap() {
             ease: "none",
             scrollTrigger: {
               trigger: ref.current,
-              start: "top 55%",
+              start: "top 60%",
               end: "center 40%",
               scrub: 1,
             },
           }
         );
+      }
+
+      // …e a camada superior fica "viva": tracinhos de luz percorrendo o caminho
+      const flow = ref.current?.querySelector<SVGPathElement>(".ne-route-flow");
+      if (flow) {
+        gsap.to(flow, {
+          strokeDashoffset: -1400,
+          duration: 3.2,
+          repeat: -1,
+          ease: "none",
+        });
       }
     },
     { scope: ref }
@@ -87,11 +80,12 @@ export function NordesteMap() {
             className="mb-8"
           />
           <ul className="grid grid-cols-3 gap-3" aria-label="Estados atendidos">
-            {states.map((s) => (
+            {nordesteStatesPaths.map((s) => (
               <li
                 key={s.uf}
                 onMouseEnter={() => setHovered(s.uf)}
                 onMouseLeave={() => setHovered(null)}
+                title={s.name}
                 className={`glass-ios-dark cursor-default !rounded-lg px-3 py-2 text-center font-mono text-sm transition-colors duration-300 ${
                   hovered === s.uf ? "text-tech-blue-soft" : "text-on-surface-variant"
                 }`}
@@ -100,65 +94,99 @@ export function NordesteMap() {
               </li>
             ))}
           </ul>
+          <p className="mt-6 min-h-6 font-mono text-technical-label uppercase text-tech-blue-soft">
+            {hovered
+              ? `// ${nordesteStatesPaths.find((s) => s.uf === hovered)?.name}`
+              : "// Passe o mouse sobre um estado"}
+          </p>
         </div>
 
         <figure aria-label="Mapa do Nordeste com os estados de atuação do Grupo ASCOR">
-          <svg viewBox="330 50 520 600" className="w-full" role="img">
+          <svg viewBox="0 0 6147.63 7828.54" className="mx-auto w-full max-w-xl" role="img">
             <title>Mapa da presença do Grupo ASCOR no Nordeste</title>
             <defs>
-              <filter id="ne-glow">
-                <feGaussianBlur stdDeviation="4" result="b" />
+              <filter id="ne-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="30" result="b" />
                 <feMerge>
                   <feMergeNode in="b" />
                   <feMergeNode in="SourceGraphic" />
                 </feMerge>
               </filter>
             </defs>
-            {states.map((s) => (
-              <g
+
+            {nordesteStatesPaths.map((s) => (
+              <path
                 key={s.uf}
-                className="ne-state opacity-0"
+                className="ne-state"
+                d={s.d}
+                fill={hovered === s.uf ? "rgba(3, 86, 255, 0.45)" : "#1E2020"}
+                stroke={hovered === s.uf ? "#0356FF" : "#434545"}
+                strokeWidth={hovered === s.uf ? 26 : 14}
+                strokeLinejoin="round"
                 onMouseEnter={() => setHovered(s.uf)}
                 onMouseLeave={() => setHovered(null)}
+                style={{ transition: "fill 0.3s ease, stroke 0.3s ease", cursor: "pointer" }}
               >
-                <path
-                  d={s.path}
-                  fill={hovered === s.uf ? "rgba(3, 86, 255, 0.25)" : "#1E2020"}
-                  stroke={hovered === s.uf ? "#0356FF" : "rgba(192,192,192,0.25)"}
-                  strokeWidth="1.5"
-                  style={{ transition: "fill 0.3s ease, stroke 0.3s ease" }}
-                />
-                <text
-                  x={s.label[0]}
-                  y={s.label[1]}
-                  textAnchor="middle"
-                  fill={hovered === s.uf ? "#B6C4FF" : "#8E9192"}
-                  fontSize="18"
-                  fontWeight="600"
-                  style={{ fontFamily: "var(--font-jetbrains), monospace", transition: "fill 0.3s ease" }}
-                >
-                  {s.uf}
-                </text>
-              </g>
+                <title>{s.name}</title>
+              </path>
             ))}
+
+            {/* Rota base (desenhada pelo scroll) */}
             <path
               className="ne-route"
-              d="M455 160 C560 190 615 250 725 455 C690 525 670 555 648 585"
+              d={routeD}
               fill="none"
               stroke="#0356FF"
-              strokeWidth="2.5"
-              opacity="0.8"
+              strokeWidth="20"
+              strokeLinecap="round"
+              opacity="0.5"
+              style={{ pointerEvents: "none" }}
             />
-            <g filter="url(#ne-glow)">
-              {states.map((s) => (
+            {/* Camada viva: pulsos de luz percorrendo a rota continuamente */}
+            <path
+              className="ne-route-flow"
+              d={routeD}
+              fill="none"
+              stroke="#B6C4FF"
+              strokeWidth="24"
+              strokeLinecap="round"
+              strokeDasharray="120 580"
+              opacity="0.9"
+              filter="url(#ne-glow)"
+              style={{ pointerEvents: "none" }}
+            />
+
+            <g filter="url(#ne-glow)" style={{ pointerEvents: "none" }}>
+              {nordesteStatesPaths.map((s) => (
                 <circle
                   key={s.uf}
                   className="ne-dot opacity-0"
-                  cx={s.label[0]}
-                  cy={s.label[1] + 14}
-                  r="5"
-                  fill="#0356FF"
+                  cx={s.dot[0]}
+                  cy={s.dot[1]}
+                  r="48"
+                  fill={hovered === s.uf ? "#B6C4FF" : "#0356FF"}
+                  style={{ transition: "fill 0.3s ease" }}
                 />
+              ))}
+            </g>
+
+            <g style={{ pointerEvents: "none" }}>
+              {nordesteStatesPaths.map((s) => (
+                <text
+                  key={s.uf}
+                  x={s.dot[0]}
+                  y={s.dot[1] - 90}
+                  textAnchor="middle"
+                  fill={hovered === s.uf ? "#B6C4FF" : "#8E9192"}
+                  fontSize="170"
+                  fontWeight="600"
+                  style={{
+                    fontFamily: "var(--font-jetbrains), monospace",
+                    transition: "fill 0.3s ease",
+                  }}
+                >
+                  {s.uf}
+                </text>
               ))}
             </g>
           </svg>
