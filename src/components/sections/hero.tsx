@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { GlassButton } from "@/components/ui/glass-button";
 
@@ -11,6 +11,16 @@ import { GlassButton } from "@/components/ui/glass-button";
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
+  // Escolhe o vídeo certo para o tamanho da tela (só no cliente, evitando
+  // baixar os dois): vertical no mobile, panorâmico no desktop.
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    setVideoSrc(
+      isMobile ? "/assets/videos/hero_mobile_loop.mp4" : "/assets/videos/hero_loop.mp4"
+    );
+  }, []);
 
   useGSAP(
     () => {
@@ -83,7 +93,8 @@ export function Hero() {
       <div className="aurora-layer" aria-hidden />
       <div className="technical-grid absolute inset-0" aria-hidden />
 
-      {/* Layer 1 — mídia industrial com parallax: vídeo no desktop, imagem no mobile (LCP) */}
+      {/* Layer 1 — mídia industrial com parallax: imagem segura o LCP e o vídeo
+          certo (mobile vertical ou desktop panorâmico) assume por cima */}
       <div className="hero-bg-image absolute inset-0" aria-hidden>
         <Image
           src="/assets/home/hero_bg.jpg"
@@ -91,19 +102,22 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-20 mix-blend-luminosity md:hidden"
+          className="object-cover opacity-20 mix-blend-luminosity"
         />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          poster="/assets/home/hero_bg.jpg"
-          className="hidden size-full object-cover opacity-25 mix-blend-luminosity md:block"
-        >
-          <source src="/assets/videos/hero_loop.mp4" type="video/mp4" />
-        </video>
+        {videoSrc && (
+          <video
+            key={videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/assets/home/hero_bg.jpg"
+            className="absolute inset-0 size-full object-cover opacity-25 mix-blend-luminosity"
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        )}
       </div>
 
       {/* Layer 2 — conteúdo */}

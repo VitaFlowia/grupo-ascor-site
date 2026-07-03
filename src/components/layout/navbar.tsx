@@ -53,11 +53,12 @@ export function Navbar() {
         <div className="hidden items-center gap-8 lg:flex">
           {navigation.map((item) =>
             item.children ? (
+              // O rótulo é um LINK (clique navega para a página hub);
+              // o mega menu abre apenas no hover
               <div key={item.label} className="relative">
-                <button
-                  type="button"
+                <Link
+                  href={item.href}
                   onMouseEnter={() => setOpenMenu(item.label)}
-                  onClick={() => setOpenMenu(openMenu === item.label ? null : item.label)}
                   aria-expanded={openMenu === item.label}
                   className="nav-link flex min-h-11 items-center gap-1 text-body-md text-on-surface-variant transition-colors hover:text-on-surface"
                 >
@@ -68,7 +69,7 @@ export function Navbar() {
                       openMenu === item.label && "rotate-180"
                     )}
                   />
-                </button>
+                </Link>
               </div>
             ) : (
               <Link

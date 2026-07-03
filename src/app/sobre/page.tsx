@@ -130,13 +130,13 @@ export default function SobrePage() {
               {
                 name: "Luizinho Pires",
                 role: "Sócio-fundador",
-                bio: "Décadas de vivência comercial e industrial no setor de embalagens, com relacionamento construído em todo o Nordeste. Ao lado do filho, transformou essa bagagem na ponte que conecta grandes fabricantes às indústrias da região.",
+                bio: "Fundador de uma das mais conhecidas empresas de flexografia do país, Luizinho soma décadas de vivência no setor de rótulos e embalagens. Sempre à frente da área comercial e do contato direto com o cliente, construiu um conhecimento de mercado raro e uma rede de relacionamento respeitada em todos os setores industriais — capaz de transformar uma simples venda de rótulos em consultoria completa de desenvolvimento de empresas. Ao lado do filho no Grupo ASCOR, transformou essa bagagem na ponte que conecta grandes fabricantes às indústrias do Nordeste.",
                 image: "/assets/sobre/fundador_1.jpg",
               },
               {
                 name: "Júnior Pires",
                 role: "Sócio-fundador",
-                bio: "Filho de Luizinho, é especialista em gestão de produção e processos, com carreira formada em operações industriais de grande porte. Lidera a frente de consultoria que acelera o crescimento das MPMEs.",
+                bio: "Conhecido como o “Rei das Montagens” — a engenharia de combinar múltiplas impressões conjugadas que viabiliza tiragens menores e mix grande de produtos com custo final reduzido —, ingressou na flexografia aos 11 anos na empresa da família e passou por todos os setores até se tornar um dos maiores especialistas do mercado. Administrador de empresas, consultor de negócios, designer gráfico e programador, une a gestão eficiente de grandes players industriais à engenharia de processos personalizada para cada cliente: redução de custos, aceleração de processos e melhoria contínua. Lidera a frente de consultoria que acelera o crescimento das MPMEs.",
                 image: "/assets/sobre/fundador_2.jpg",
               },
             ].map((founder) => (

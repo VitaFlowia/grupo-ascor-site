@@ -43,16 +43,9 @@ export const navigation: {
       { label: "Acabamentos", href: "/solucoes/acabamentos", description: "Hot stamping, verniz, cold foil" },
     ],
   },
-  {
-    label: "Consultoria",
-    href: "/consultoria",
-    children: [
-      { label: "Gestão de Produção", href: "/consultoria/gestao-producao", description: "Eficiência e OEE do chão de fábrica" },
-      { label: "Gestão Operacional", href: "/consultoria/gestao-operacional", description: "Rotinas, indicadores e liderança" },
-      { label: "Análise de Processos", href: "/consultoria/analise-processos", description: "Mapeamento e eliminação de gargalos" },
-      { label: "Aquisição de Recursos", href: "/consultoria/aquisicao-recursos", description: "Crédito e fomento industrial" },
-    ],
-  },
+  // Consultoria SEM dropdown (decisão do cliente): o link leva à página hub,
+  // onde as 4 áreas são apresentadas da forma completa
+  { label: "Consultoria", href: "/consultoria" },
   { label: "Segmentos", href: "/segmentos" },
   { label: "Sobre", href: "/sobre" },
   { label: "Casos", href: "/casos" },
