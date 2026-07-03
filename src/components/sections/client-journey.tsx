@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Search, BarChart3, Handshake, Settings, TrendingUp } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SectionHeader } from "@/components/ui/section-header";
+import { VideoShowcase } from "@/components/ui/video-showcase";
 
 const steps = [
   { icon: Search, label: "Diagnóstico", desc: "Avaliamos sua necessidade real" },
@@ -82,6 +83,15 @@ export function ClientJourney() {
               </li>
             ))}
           </ol>
+        </div>
+
+        <div className="mt-16">
+          <VideoShowcase
+            src="/assets/videos/jornada_cliente.mp4"
+            poster="/assets/home/manifesto_bg.jpg"
+            alt="A jornada do cliente Grupo ASCOR em movimento"
+            className="aspect-video md:aspect-[21/9]"
+          />
         </div>
       </div>
     </section>

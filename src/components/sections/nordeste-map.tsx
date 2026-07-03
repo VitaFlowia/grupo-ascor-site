@@ -7,7 +7,7 @@ import { nordesteStatesPaths } from "@/lib/nordeste-map-data";
 
 // Rota narrativa que conecta as capitais, de MA a BA (coordenadas do viewBox do mapa real)
 const routeD =
-  "M1450 2100 C 1900 2450, 2050 2500, 2400 2500 S 3600 2100, 4150 1800 S 5100 1900, 5300 2100 S 5400 2600, 5300 2800 S 5000 3150, 4800 3250 S 5300 3700, 5350 3950 S 5100 4250, 4950 4350 S 3700 5100, 3000 5500";
+  "M1450 2100 C 2100 2600, 2400 3050, 2950 3050 S 3700 2200, 4150 1800 S 5100 1900, 5300 2100 S 5400 2600, 5300 2800 S 5000 3150, 4800 3250 S 5300 3700, 5350 3950 S 5100 4250, 4950 4350 S 3700 5100, 3000 5500";
 
 /**
  * Mapa real do Nordeste (SVG vetorial fornecido pelo cliente).

@@ -93,5 +93,25 @@ export async function POST(request: Request) {
     }
   }
 
+  // Notificação instantânea no WhatsApp da equipe via UAZAPI (https://docs.uazapi.com)
+  // Ativa quando UAZAPI_URL + UAZAPI_TOKEN + UAZAPI_NOTIFY_NUMBER existirem no .env.local
+  const uazapiUrl = process.env.UAZAPI_URL;
+  const uazapiToken = process.env.UAZAPI_TOKEN;
+  const uazapiNumber = process.env.UAZAPI_NOTIFY_NUMBER;
+  if (uazapiUrl && uazapiToken && uazapiNumber) {
+    try {
+      await fetch(`${uazapiUrl.replace(/\/$/, "")}/send/text`, {
+        method: "POST",
+        headers: { token: uazapiToken, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          number: uazapiNumber,
+          text: `🔔 NOVO LEAD DO SITE\n\n${message}`,
+        }),
+      });
+    } catch {
+      // Notificação é secundária: o lead já foi salvo/encaminhado.
+    }
+  }
+
   return NextResponse.json({ success: true, whatsappURL });
 }

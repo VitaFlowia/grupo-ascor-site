@@ -34,12 +34,12 @@ export const products: Product[] = [
     heroTitle: "Rótulos que fazem o produto se vender",
     heroSubtitle:
       "Alta definição de impressão, resistência e acabamentos que elevam a percepção de valor na gôndola.",
-    heroImage: "/assets/rotulos/hero_rotulos.jpg",
+    heroImage: "/assets/rotulos/bobina_rotulos_fabrica.jpg",
     intro:
       "O rótulo é o primeiro vendedor do seu produto. Representamos indústrias gráficas de ponta em rótulos autoadesivos, térmicos e lacres de segurança — com orientação técnica para escolher material, adesivo e acabamento ideais para cada aplicação.",
     video: {
       src: "/assets/videos/rotulos_processo.mp4",
-      poster: "/assets/rotulos/bobina_rotulos_fabrica.jpg",
+      poster: "/assets/rotulos/hero_rotulos.jpg",
       title: "O processo por trás de cada bobina",
       description:
         "Da impressão flexográfica em alta definição ao rebobinamento final: veja como nascem os rótulos que representamos.",
@@ -502,7 +502,7 @@ export const products: Product[] = [
     heroSubtitle: "Stand up pouches, sachês e flow pack com impressão vibrante e barreira técnica.",
     heroImage: "/assets/embalagens-flexiveis/hero_flexiveis.jpg",
     intro:
-      "A embalagem flexível une menor custo logístico, shelf appeal e conveniência: zíper, válvula, janela e bico dosador. Representamos convertedores com laminação de alta barreira e impressão em rotogravura e flexo HD.",
+      "A embalagem flexível une menor custo logístico, shelf appeal e conveniência: zíper, válvula, janela e bico dosador. Representamos convertedores com laminação de alta barreira e impressão flexográfica HD.",
     materials: {
       title: "Formatos disponíveis",
       items: [
@@ -553,12 +553,15 @@ export const products: Product[] = [
           image: "/assets/embalagens-flexiveis/bobina_laminada_macro.jpg",
         },
         {
-          title: "Impressão até 10 cores",
-          description: "Rotogravura e flexografia HD com cores vivas e detalhes finos.",
+          title: "Impressão 6-8 cores",
+          description:
+            "Flexografia HD com cores vivas e detalhes finos — de 6 a 8 cores, conforme o material.",
+          image: "/assets/embalagens-flexiveis/impressao_flexo_hd.jpg",
         },
         {
           title: "Acessórios funcionais",
           description: "Zíper, válvula, bico, alça e laser score de abertura fácil.",
+          image: "/assets/embalagens-flexiveis/acessorios_funcionais.jpg",
         },
       ],
     },
@@ -577,7 +580,7 @@ export const products: Product[] = [
       {
         question: "Qual a tiragem mínima de impressão?",
         answer:
-          "Rotogravura pede volumes maiores (cilindros); flexo e impressão digital atendem tiragens menores. Encontramos o processo certo para seu volume.",
+          "A flexografia atende bem tiragens médias e grandes; a impressão digital cobre tiragens menores. Encontramos o processo certo para o seu volume.",
       },
     ],
     related: ["filmes-tecnicos", "sacos-sacolas", "acabamentos"],
@@ -591,6 +594,13 @@ export const products: Product[] = [
     heroImage: "/assets/filmes-tecnicos/hero_filmes.jpg",
     intro:
       "Cada produto exige uma barreira específica contra oxigênio, umidade, luz e gordura. Representamos fabricantes de filmes com engenharia de camadas — do PEBD para leite ao laminado trilaminado de café.",
+    video: {
+      src: "/assets/videos/filmes_tecnicos_camadas.mp4",
+      poster: "/assets/filmes-tecnicos/camadas_filme_diagrama.jpg",
+      title: "A engenharia de camadas em movimento",
+      description:
+        "Impressão, barreira e selagem: veja como as camadas de um filme técnico trabalham juntas para proteger o seu produto.",
+    },
     materials: {
       title: "Aplicações críticas",
       items: [
@@ -636,6 +646,7 @@ export const products: Product[] = [
         {
           title: "Compatibilidade de máquina",
           description: "COF, espessura e tratamento ajustados à sua empacotadora.",
+          image: "/assets/filmes-tecnicos/compatibilidade_maquina.jpg",
         },
       ],
     },
@@ -653,7 +664,7 @@ export const products: Product[] = [
       },
       {
         question: "Fornecem filmes impressos?",
-        answer: "Sim, impressos em rotogravura ou flexografia, prontos para sua linha de envase.",
+        answer: "Sim, impressos em flexografia HD, prontos para sua linha de envase.",
       },
     ],
     related: ["embalagens-flexiveis", "sacos-sacolas", "rotulos-etiquetas"],
@@ -787,10 +798,12 @@ export const products: Product[] = [
         {
           title: "ROI do acabamento",
           description: "Percepção de valor maior sustenta preço maior — o acabamento se paga.",
+          image: "/assets/acabamentos/roi_acabamento.jpg",
         },
         {
           title: "Orientação técnica",
           description: "Nem toda arte aproveita bem cada técnica; orientamos onde investir.",
+          image: "/assets/acabamentos/orientacao_tecnica.jpg",
         },
       ],
     },

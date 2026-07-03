@@ -5,6 +5,7 @@ import { ArrowRight, TrendingUp, Workflow, Landmark, Gauge } from "lucide-react"
 import { consultingAreas } from "@/lib/consulting";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
+import { VideoShowcase } from "@/components/ui/video-showcase";
 import { Reveal } from "@/components/animations/reveal";
 import { CtaFinal } from "@/components/sections/cta-final";
 import { ProductHero } from "@/components/products/product-hero";
@@ -117,15 +118,12 @@ export default function ConsultoriaPage() {
       <section className="py-section-sm md:py-section-lg">
         <div className="mx-auto grid max-w-container items-center gap-12 px-6 lg:grid-cols-2">
           <Reveal variant="slide-left">
-            <div className="product-card-glass relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image
-                src="/assets/consultoria/tablet_indicadores.jpg"
-                alt="Dashboard de indicadores industriais em tablet"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <VideoShowcase
+              src="/assets/videos/consultoria_storytelling.mp4"
+              poster="/assets/consultoria/tablet_indicadores.jpg"
+              alt="Consultoria Grupo ASCOR: do diagnóstico ao resultado"
+              className="aspect-[4/3]"
+            />
           </Reveal>
           <div>
             <SectionHeader

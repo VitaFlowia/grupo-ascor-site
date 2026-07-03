@@ -83,7 +83,7 @@ export function Hero() {
       <div className="aurora-layer" aria-hidden />
       <div className="technical-grid absolute inset-0" aria-hidden />
 
-      {/* Layer 1 — imagem industrial com parallax */}
+      {/* Layer 1 — mídia industrial com parallax: vídeo no desktop, imagem no mobile (LCP) */}
       <div className="hero-bg-image absolute inset-0" aria-hidden>
         <Image
           src="/assets/home/hero_bg.jpg"
@@ -91,8 +91,19 @@ export function Hero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-20 mix-blend-luminosity"
+          className="object-cover opacity-20 mix-blend-luminosity md:hidden"
         />
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="/assets/home/hero_bg.jpg"
+          className="hidden size-full object-cover opacity-25 mix-blend-luminosity md:block"
+        >
+          <source src="/assets/videos/hero_loop.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Layer 2 — conteúdo */}

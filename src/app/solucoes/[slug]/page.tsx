@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +17,12 @@ import { CtaFinal } from "@/components/sections/cta-final";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
+
+/** Evita <img> quebrada quando um asset ainda não foi gerado pelo cliente. */
+function assetExists(publicPath?: string): publicPath is string {
+  if (!publicPath) return false;
+  return fs.existsSync(path.join(process.cwd(), "public", publicPath));
+}
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -126,10 +134,10 @@ export default async function ProductPage({ params }: Params) {
           <Reveal stagger={0.12} className="grid gap-bento-gap md:grid-cols-3">
             {product.features.items.map((feature) => (
               <SpotlightCard key={feature.title} className="group flex flex-col">
-                {feature.image && (
+                {assetExists(feature.image) && (
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
-                      src={feature.image}
+                      src={feature.image!}
                       alt={feature.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 33vw"

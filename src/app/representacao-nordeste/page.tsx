@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { BadgeCheck, Briefcase, LineChart, Network } from "lucide-react";
 import { ProductHero } from "@/components/products/product-hero";
 import { SectionHeader } from "@/components/ui/section-header";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Reveal } from "@/components/animations/reveal";
 import { NordesteMap } from "@/components/sections/nordeste-map";
+import { VideoShowcase } from "@/components/ui/video-showcase";
 import { CtaFinal } from "@/components/sections/cta-final";
 
 export const metadata: Metadata = {
@@ -54,15 +54,12 @@ export default function RepresentacaoPage() {
       <section className="border-y border-silver-subtle bg-surface-dim py-section-sm">
         <div className="mx-auto grid max-w-container items-center gap-12 px-6 lg:grid-cols-2">
           <Reveal variant="slide-left">
-            <div className="product-card-glass relative aspect-[4/3] overflow-hidden rounded-lg">
-              <Image
-                src="/assets/sobre/reuniao_cliente.jpg"
-                alt="Reunião comercial entre representante e cliente industrial"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
+            <VideoShowcase
+              src="/assets/videos/nordeste_mapa_animado.mp4"
+              poster="/assets/sobre/reuniao_cliente.jpg"
+              alt="Presença do Grupo ASCOR nos nove estados do Nordeste"
+              className="aspect-[4/3]"
+            />
           </Reveal>
           <div>
             <SectionHeader
