@@ -41,6 +41,7 @@ export const navigation: {
       { label: "Filmes Técnicos", href: "/solucoes/filmes-tecnicos", description: "Laminados, coextrusados, metalizados" },
       { label: "Sacos e Sacolas", href: "/solucoes/sacos-sacolas", description: "PP, PEBD e linha industrial" },
       { label: "Acabamentos", href: "/solucoes/acabamentos", description: "Hot stamping, verniz, cold foil" },
+      { label: "Máquinas e Equipamentos", href: "/solucoes/maquinas-equipamentos", description: "Envase, empacotamento e automação — parceria Potymak" },
     ],
   },
   // Consultoria SEM dropdown (decisão do cliente): o link leva à página hub,

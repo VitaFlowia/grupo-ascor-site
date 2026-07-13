@@ -24,6 +24,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
+  const maquinasPage: MetadataRoute.Sitemap = [
+    {
+      url: `${site.url}/solucoes/maquinas-equipamentos`,
+      priority: 0.9,
+      changeFrequency: "monthly",
+      lastModified: now,
+    },
+  ];
+
   const consultingPages: MetadataRoute.Sitemap = consultingAreas.map((c) => ({
     url: `${site.url}/consultoria/${c.slug}`,
     priority: 0.8,
@@ -31,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
   }));
 
-  return [...staticPages, ...productPages, ...consultingPages];
+  return [...staticPages, ...productPages, ...maquinasPage, ...consultingPages];
 }

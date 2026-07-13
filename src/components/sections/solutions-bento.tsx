@@ -80,6 +80,16 @@ export function SolutionsBento() {
               </span>
             </Link>
           </SpotlightCard>
+          <BentoCard
+            large
+            className="md:col-span-12"
+            badge="NOVIDADE · PARCERIA POTYMAK"
+            title="Máquinas e Equipamentos Industriais"
+            description="Envase, empacotamento e automação sob medida, em aço inox 304 — direto do chão de fábrica."
+            href="/solucoes/maquinas-equipamentos"
+            image="/assets/maquinas-equipamentos/hero_maquinas_equipamentos.jpg"
+            imageAlt="Linha de envasadora de garrafas industrial em aço inox"
+          />
         </Reveal>
       </div>
     </section>

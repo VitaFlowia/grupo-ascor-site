@@ -33,7 +33,7 @@ export default function SolucoesPage() {
             <span className="gradient-text-blue-silver">embalagem que o valoriza</span>
           </h1>
           <p className="mt-5 max-w-2xl text-body-lg text-on-surface-variant">
-            Dez linhas de solução representadas com orientação técnica: escolha uma para
+            Onze linhas de solução representadas com orientação técnica: escolha uma para
             explorar materiais, aplicações e diferenciais.
           </p>
           <div className="blue-line mt-8 w-32" />
@@ -69,6 +69,35 @@ export default function SolucoesPage() {
                 </Link>
               </SpotlightCard>
             ))}
+            <SpotlightCard tilt className="group">
+              <Link href="/solucoes/maquinas-equipamentos" className="block">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src="/assets/maquinas-equipamentos/hero_maquinas_equipamentos.jpg"
+                    alt="Máquinas e Equipamentos Industriais"
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="img-zoom object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-carbon-steel/95 via-carbon-steel/25 to-transparent" />
+                  <span className="badge-glass absolute right-4 top-4 px-3 py-1 font-mono text-xs">
+                    NOVIDADE
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h2 className="text-headline-sm text-on-surface">
+                      Máquinas e Equipamentos
+                    </h2>
+                    <p className="mt-1 line-clamp-2 text-sm text-on-surface-variant">
+                      Envase, empacotamento e automação industrial — parceria Potymak.
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-tech-blue-soft">
+                      Ver detalhes
+                      <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </SpotlightCard>
           </Reveal>
         </div>
       </section>
